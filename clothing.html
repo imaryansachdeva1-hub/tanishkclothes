@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Next Gen Wear | Premium Clothing</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Poppins,sans-serif;
+  background:#070707;
+  color:#fff;
+  overflow-x:hidden;
+}
+:root{
+  --gold:#d4af37;
+  --cream:#fff2c7;
+  --glass:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.15);
+}
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:999;
+  padding:18px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:"Playfair Display",serif;
+  font-size:30px;
+  color:var(--gold);
+}
+.nav-links{
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  cursor:pointer;
+  font-weight:500;
+}
+.nav-links a:hover{color:var(--gold)}
+.menu-btn{display:none;font-size:28px;color:var(--gold);cursor:pointer}
+
+section{padding:110px 8%;min-height:100vh}
+
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:40px;
+  background:
+  radial-gradient(circle at 20% 20%,rgba(212,175,55,.25),transparent 32%),
+  linear-gradient(135deg,#050505,#17100a,#000);
+}
+.badge{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:50px;
+  background:rgba(212,175,55,.12);
+  border:1px solid rgba(212,175,55,.5);
+  color:var(--cream);
+  margin-bottom:20px;
+}
+.hero h1{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(45px,7vw,85px);
+  line-height:.95;
+  margin-bottom:25px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+  color:#d6d6d6;
+  line-height:1.8;
+  max-width:620px;
+  margin-bottom:30px;
+}
+.btns{display:flex;gap:15px;flex-wrap:wrap}
+.btn{
+  padding:14px 25px;
+  border-radius:40px;
+  text-decoration:none;
+  font-weight:700;
+  border:none;
+  cursor:pointer;
+  transition:.3s;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),var(--cream));
+  color:#080808;
+}
+.btn-glass{
+  background:var(--glass);
+  color:white;
+  border:1px solid var(--border);
+}
+.btn:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px rgba(212,175,55,.25);
+}
+.hero-img{
+  height:520px;
+  border-radius:38px;
+  background:
+  linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.35)),
+  url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80");
+  background-size:cover;
+  background-position:center;
+  border:1px solid var(--border);
+  box-shadow:0 30px 100px rgba(0,0,0,.75);
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+}
+
+.title{text-align:center;margin-bottom:50px}
+.title h2{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(34px,5vw,58px);
+  color:var(--gold);
+}
+.title p{color:#bbb;margin-top:10px}
+
+.categories{
+  background:#070707;
+}
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+.cat-card{
+  min-height:260px;
+  border-radius:30px;
+  padding:25px;
+  display:flex;
+  align-items:flex-end;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+}
+.cat-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));
+}
+.cat-card h3{
+  position:relative;
+  color:white;
+  font-size:24px;
+}
+.cat-card:hover{
+  transform:translateY(-10px) scale(1.02);
+  transition:.35s;
+}
+
+.shop{
+  background:linear-gradient(135deg,#050505,#120d07);
+}
+.shop-top{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:35px;
+}
+.search{
+  flex:1;
+  min-width:240px;
+  padding:14px 18px;
+  border-radius:35px;
+  border:1px solid var(--border);
+  background:var(--glass);
+  color:white;
+  outline:none;
+}
+.filters{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.filter{
+  padding:12px 18px;
+  border-radius:30px;
+  background:transparent;
+  color:white;
+  border:1px solid rgba(212,175,55,.55);
+  cursor:pointer;
+  font-weight:600;
+}
+.filter.active,.filter:hover{
+  background:var(--gold);
+  color:#050505;
+}
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+.product{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:30px;
+  overflow:hidden;
+  backdrop-filter:blur(16px);
+  transition:.35s;
+}
+.product:hover{
+  transform:translateY(-10px);
+  border-color:rgba(212,175,55,.7);
+}
+.product img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+}
+.product-info{
+  padding:20px;
+}
+.product-info h3{color:var(--gold);margin-bottom:8px}
+.product-info p{color:#ccc;font-size:14px}
+.price{
+  margin:14px 0;
+  font-size:21px;
+  font-weight:800;
+}
+.add{
+  width:100%;
+  padding:12px;
+  border-radius:25px;
+  border:none;
+  background:var(--gold);
+  color:#050505;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.cart{
+  position:fixed;
+  right:22px;
+  top:90px;
+  width:330px;
+  max-height:75vh;
+  overflow:auto;
+  background:rgba(0,0,0,.9);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  border-radius:25px;
+  padding:22px;
+  z-index:998;
+  display:none;
+}
+.cart.show{display:block}
+.cart h3{color:var(--gold);margin-bottom:15px}
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  padding:10px 0;
+  font-size:14px;
+}
+.cart-total{
+  margin:15px 0;
+  font-weight:800;
+  color:var(--cream);
+}
+.cart-btn{
+  position:fixed;
+  right:22px;
+  bottom:90px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  border:none;
+  background:var(--gold);
+  color:#050505;
+  font-size:24px;
+  cursor:pointer;
+  z-index:999;
+}
+
+.about{
+  background:#070707;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+.about-img{
+  height:440px;
+  border-radius:35px;
+  background:url("https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80");
+  background-size:cover;
+  background-position:center;
+}
+.glass-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:30px;
+}
+.glass-card h3{color:var(--gold);margin-bottom:12px}
+.glass-card p{color:#d5d5d5;line-height:1.8}
+
+.contact{
+  background:linear-gradient(135deg,#120d07,#050505);
+}
+.contact-box{
+  max-width:850px;
+  margin:auto;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:35px;
+  padding:35px;
+  text-align:center;
+}
+.contact-box p{color:#ccc;line-height:1.8;margin:18px 0}
+
+footer{
+  padding:30px 8%;
+  text-align:center;
+  background:#010101;
+  color:#aaa;
+}
+.whatsapp{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#25D366;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:28px;
+  text-decoration:none;
+  z-index:999;
+}
+.fade{
+  opacity:0;
+  transform:translateY(45px);
+  transition:1s ease;
+}
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:1000px){
+  .hero,.about-grid{grid-template-columns:1fr}
+  .cat-grid,.product-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  nav{padding:16px 6%}
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:70px;
+    right:6%;
+    width:230px;
+    padding:24px;
+    border-radius:20px;
+    flex-direction:column;
+    background:rgba(0,0,0,.95);
+  }
+  .nav-links.active{display:flex}
+  section{padding:95px 6% 55px}
+  .cat-grid,.product-grid{grid-template-columns:1fr}
+  .hero-img{height:380px}
+  .cart{width:90%;right:5%}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Next Gen Wear</div>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="goTo('home')">Home</a></li>
+    <li><a onclick="goTo('categories')">Categories</a></li>
+    <li><a onclick="goTo('shop')">Shop</a></li>
+    <li><a onclick="goTo('about')">About</a></li>
+    <li><a onclick="goTo('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div>
+    <div class="badge">Premium Streetwear Collection</div>
+    <h1>Wear The <span>Next Gen</span> Style</h1>
+    <p>
+      Discover premium clothing made for modern youth — oversized tees, jackets,
+      hoodies, shirts and streetwear essentials with a luxury fashion feel.
+    </p>
+    <div class="btns">
+      <a href="#shop" class="btn btn-gold">Shop Collection</a>
+      <a href="#categories" class="btn btn-glass">Explore Categories</a>
+    </div>
+  </div>
+  <div class="hero-img"></div>
+</section>
+
+<section class="categories" id="categories">
+  <div class="title fade">
+    <h2>Categories</h2>
+    <p>Choose your fashion vibe.</p>
+  </div>
+
+  <div class="cat-grid">
+    <div class="cat-card fade" onclick="filterProducts('tshirt')" style="background-image:url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80')"><h3>T-Shirts</h3></div>
+    <div class="cat-card fade" onclick="filterProducts('hoodie')" style="background-image:url('https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80')"><h3>Hoodies</h3></div>
+    <div class="cat-card fade" onclick="filterProducts('jacket')" style="background-image:url('https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=900&q=80')"><h3>Jackets</h3></div>
+    <div class="cat-card fade" onclick="filterProducts('shirt')" style="background-image:url('https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80')"><h3>Shirts</h3></div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="title fade">
+    <h2>Latest Collection</h2>
+    <p>Premium products with smooth shopping experience.</p>
+  </div>
+
+  <div class="shop-top fade">
+    <input class="search" id="searchInput" onkeyup="searchProducts()" placeholder="Search products..." />
+
+    <div class="filters">
+      <button class="filter active" onclick="filterProducts('all',this)">All</button>
+      <button class="filter" onclick="filterProducts('tshirt',this)">T-Shirts</button>
+      <button class="filter" onclick="filterProducts('hoodie',this)">Hoodies</button>
+      <button class="filter" onclick="filterProducts('jacket',this)">Jackets</button>
+      <button class="filter" onclick="filterProducts('shirt',this)">Shirts</button>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    <div class="product fade" data-cat="tshirt" data-name="black oversized t-shirt">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80">
+      <div class="product-info">
+        <h3>Black Oversized Tee</h3>
+        <p>Premium cotton streetwear fit.</p>
+        <div class="price">₹799</div>
+        <button class="add" onclick="addToCart('Black Oversized Tee',799)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product fade" data-cat="hoodie" data-name="premium beige hoodie">
+      <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80">
+      <div class="product-info">
+        <h3>Premium Beige Hoodie</h3>
+        <p>Soft fleece winter essential.</p>
+        <div class="price">₹1499</div>
+        <button class="add" onclick="addToCart('Premium Beige Hoodie',1499)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product fade" data-cat="jacket" data-name="urban black jacket">
+      <img src="https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=900&q=80">
+      <div class="product-info">
+        <h3>Urban Black Jacket</h3>
+        <p>Modern street-style outerwear.</p>
+        <div class="price">₹2199</div>
+        <button class="add" onclick="addToCart('Urban Black Jacket',2199)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product fade" data-cat="shirt" data-name="classic white shirt">
+      <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80">
+      <div class="product-info">
+        <h3>Classic White Shirt</h3>
+        <p>Clean formal-casual look.</p>
+        <div class="price">₹999</div>
+        <button class="add" onclick="addToCart('Classic White Shirt',999)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="title fade">
+    <h2>About Next Gen Wear</h2>
+    <p>Fashion made for modern confidence.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-img fade"></div>
+    <div class="glass-card fade">
+      <h3>Premium Streetwear Brand</h3>
+      <p>
+        Next Gen Wear is built for bold, confident and modern fashion lovers.
+        Our collections focus on comfort, premium fabric, clean design and
+        trending streetwear aesthetics.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="title fade">
+    <h2>Order Now</h2>
+    <p>Start your shopping journey today.</p>
+  </div>
+
+  <div class="contact-box fade">
+    <h3>Want to place an order?</h3>
+    <p>
+      Add products to cart and order directly on WhatsApp.
+      You can replace the WhatsApp number with your real business number.
+    </p>
+    <a class="btn btn-gold" href="https://wa.me/919999999999" target="_blank">Message on WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Next Gen Wear. Premium Clothing Website.</p>
+</footer>
+
+<button class="cart-btn" onclick="toggleCart()">🛒</button>
+
+<div class="cart" id="cart">
+  <h3>Your Cart</h3>
+  <div id="cartItems"></div>
+  <div class="cart-total" id="cartTotal">Total: ₹0</div>
+  <button class="add" onclick="orderWhatsApp()">Order on WhatsApp</button>
+</div>
+
+<a class="whatsapp" href="https://wa.me/919999999999" target="_blank">✆</a>
+
+<script>
+let cart=[];
+let total=0;
+
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+function goTo(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  document.getElementById("navLinks").classList.remove("active");
+}
+
+function toggleCart(){
+  document.getElementById("cart").classList.toggle("show");
+}
+
+function addToCart(name,price){
+  cart.push({name,price});
+  total += price;
+  renderCart();
+  document.getElementById("cart").classList.add("show");
+}
+
+function renderCart(){
+  const cartItems=document.getElementById("cartItems");
+  cartItems.innerHTML="";
+  cart.forEach((item,index)=>{
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <span>${item.name}</span>
+        <span>₹${item.price}</span>
+      </div>
+    `;
+  });
+  document.getElementById("cartTotal").innerText="Total: ₹"+total;
+}
+
+function orderWhatsApp(){
+  if(cart.length===0){
+    alert("Cart is empty");
+    return;
+  }
+  let msg="Hi Next Gen Wear, I want to order:%0A";
+  cart.forEach(item=>{
+    msg += `- ${item.name} ₹${item.price}%0A`;
+  });
+  msg += `%0ATotal: ₹${total}`;
+  window.open(`https://wa.me/919999999999?text=${msg}`,"_blank");
+}
+
+function filterProducts(cat,btn){
+  if(btn){
+    document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  goTo("shop");
+
+  document.querySelectorAll(".product").forEach(product=>{
+    if(cat==="all" || product.dataset.cat===cat){
+      product.style.display="block";
+    }else{
+      product.style.display="none";
+    }
+  });
+}
+
+function searchProducts(){
+  const input=document.getElementById("searchInput").value.toLowerCase();
+  document.querySelectorAll(".product").forEach(product=>{
+    const name=product.dataset.name;
+    product.style.display=name.includes(input) ? "block" : "none";
+  });
+}
+
+const fades=document.querySelectorAll(".fade");
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:.15});
+
+fades.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
